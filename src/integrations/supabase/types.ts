@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.15"
   }
   public: {
     Tables: {
@@ -29,6 +29,7 @@ export type Database = {
           summary: string
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string
@@ -66,18 +67,19 @@ export type Database = {
           authorized_at: string | null
           authorized_by: string | null
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           authorization_state?: string
           authorized_at?: string | null
           authorized_by?: string | null
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -88,7 +90,7 @@ export type Database = {
           authorized_at?: string | null
           authorized_by?: string | null
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -107,15 +109,16 @@ export type Database = {
         Row: {
           agent_id: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -123,7 +126,7 @@ export type Database = {
         Update: {
           agent_id?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -142,15 +145,16 @@ export type Database = {
         Row: {
           agent_id: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -158,7 +162,7 @@ export type Database = {
         Update: {
           agent_id?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -177,15 +181,16 @@ export type Database = {
         Row: {
           agent_id: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -193,7 +198,7 @@ export type Database = {
         Update: {
           agent_id?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -212,15 +217,16 @@ export type Database = {
         Row: {
           agent_id: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -228,7 +234,7 @@ export type Database = {
         Update: {
           agent_id?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -254,6 +260,7 @@ export type Database = {
           reviewer_role: Database["public"]["Enums"]["axion_role"]
           stage: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           comments?: string
@@ -296,6 +303,7 @@ export type Database = {
           rationale: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           confidence?: number | null
@@ -332,15 +340,16 @@ export type Database = {
         Row: {
           agent_id: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -348,7 +357,7 @@ export type Database = {
         Update: {
           agent_id?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           position?: number
           updated_at?: string
@@ -367,23 +376,24 @@ export type Database = {
         Row: {
           agent_id: string
           content_hash: string
-          counts: Json
+          counts: NonNullable<Json>
           created_at: string
           created_by: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           status: string
           summary: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           content_hash?: string
-          counts?: Json
+          counts?: NonNullable<Json>
           created_at?: string
           created_by?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: string
           summary?: string
           version: string
@@ -391,11 +401,11 @@ export type Database = {
         Update: {
           agent_id?: string
           content_hash?: string
-          counts?: Json
+          counts?: NonNullable<Json>
           created_at?: string
           created_by?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: string
           summary?: string
           version?: string
@@ -412,20 +422,20 @@ export type Database = {
       }
       agents: {
         Row: {
-          backlog: Json
-          consumption: Json
+          backlog: NonNullable<Json>
+          consumption: NonNullable<Json>
           created_at: string
           created_by: string
           id: string
           identity_policy_id: string | null
           initiative_id: string
-          instructions: Json
+          instructions: NonNullable<Json>
           lifecycle_stage: string
           linked_decision_ids: string[]
           linked_risk_ids: string[]
-          monitoring: Json
+          monitoring: NonNullable<Json>
           origin: string
-          overview: Json
+          overview: NonNullable<Json>
           pattern_id: string
           reference: string
           release: string
@@ -433,26 +443,27 @@ export type Database = {
           status: string
           tenant_id: string
           test_status: string
-          tests: Json
+          tests: NonNullable<Json>
           updated_at: string
           updated_by: string
           version: string
         }
+        ComputedFields: never
         Insert: {
-          backlog?: Json
-          consumption?: Json
+          backlog?: NonNullable<Json>
+          consumption?: NonNullable<Json>
           created_at?: string
           created_by?: string
           id?: string
           identity_policy_id?: string | null
           initiative_id: string
-          instructions?: Json
+          instructions?: NonNullable<Json>
           lifecycle_stage?: string
           linked_decision_ids?: string[]
           linked_risk_ids?: string[]
-          monitoring?: Json
+          monitoring?: NonNullable<Json>
           origin?: string
-          overview?: Json
+          overview?: NonNullable<Json>
           pattern_id: string
           reference: string
           release?: string
@@ -460,26 +471,26 @@ export type Database = {
           status?: string
           tenant_id: string
           test_status?: string
-          tests?: Json
+          tests?: NonNullable<Json>
           updated_at?: string
           updated_by?: string
           version?: string
         }
         Update: {
-          backlog?: Json
-          consumption?: Json
+          backlog?: NonNullable<Json>
+          consumption?: NonNullable<Json>
           created_at?: string
           created_by?: string
           id?: string
           identity_policy_id?: string | null
           initiative_id?: string
-          instructions?: Json
+          instructions?: NonNullable<Json>
           lifecycle_stage?: string
           linked_decision_ids?: string[]
           linked_risk_ids?: string[]
-          monitoring?: Json
+          monitoring?: NonNullable<Json>
           origin?: string
-          overview?: Json
+          overview?: NonNullable<Json>
           pattern_id?: string
           reference?: string
           release?: string
@@ -487,7 +498,7 @@ export type Database = {
           status?: string
           tenant_id?: string
           test_status?: string
-          tests?: Json
+          tests?: NonNullable<Json>
           updated_at?: string
           updated_by?: string
           version?: string
@@ -506,6 +517,7 @@ export type Database = {
           state: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           created_at?: string
@@ -545,6 +557,7 @@ export type Database = {
           role: Database["public"]["Enums"]["axion_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -570,6 +583,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -614,6 +628,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           branding_accent?: string
           created_at?: string
@@ -656,6 +671,7 @@ export type Database = {
           storage_path: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_id: string
           byte_size?: number
@@ -699,17 +715,18 @@ export type Database = {
           ip_address: string | null
           location: string | null
           logged_in_at: string
-          metadata: Json
+          metadata: NonNullable<Json>
           user_agent: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           email: string
           id?: string
           ip_address?: string | null
           location?: string | null
           logged_in_at?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_agent?: string | null
           user_id: string
         }
@@ -719,7 +736,7 @@ export type Database = {
           ip_address?: string | null
           location?: string | null
           logged_in_at?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           user_agent?: string | null
           user_id?: string
         }
@@ -734,6 +751,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           default_persona?: string
@@ -763,6 +781,7 @@ export type Database = {
           wizard_complete: boolean
           wizard_step: number
         }
+        ComputedFields: never
         Insert: {
           checklist_dismissed?: boolean
           chosen_role?: Database["public"]["Enums"]["axion_role"] | null
@@ -792,6 +811,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -811,7 +831,7 @@ export type Database = {
           client_id: string
           created_at: string
           created_by: string
-          data: Json
+          data: NonNullable<Json>
           id: string
           initiative_id: string | null
           is_seed: boolean
@@ -819,11 +839,12 @@ export type Database = {
           updated_at: string
           updated_by: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
           created_by?: string
-          data?: Json
+          data?: NonNullable<Json>
           id: string
           initiative_id?: string | null
           is_seed?: boolean
@@ -835,7 +856,7 @@ export type Database = {
           client_id?: string
           created_at?: string
           created_by?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
           initiative_id?: string | null
           is_seed?: boolean
@@ -858,12 +879,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      current_user_email: { Args: never; Returns: string }
+      current_user_email: { Args: Record<PropertyKey, never>; Returns: string }
       ensure_axion_access: {
         Args: { _display_name: string; _persona: string }
         Returns: boolean
       }
-      ensure_login_report_admin: { Args: never; Returns: boolean }
+      ensure_login_report_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       has_agent_access: { Args: { _agent_id: string }; Returns: boolean }
       has_axion_role: {
         Args: {
@@ -888,7 +912,10 @@ export type Database = {
         Returns: boolean
       }
       is_client_admin: { Args: { _client_id: string }; Returns: boolean }
-      is_techmahindra_user: { Args: never; Returns: boolean }
+      is_techmahindra_user: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "login_report_admin"
